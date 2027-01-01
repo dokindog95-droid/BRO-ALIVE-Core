@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRO ALIVE Core</title>
+<style>
+body{background:#101820;color:#f1f7f8;font:17px/1.5 system-ui;margin:12vh auto;padding:0 6%;max-width:590px}
+span{color:#74ebc1}h1{letter-spacing:-.05em;font-size:clamp(34px,7vw,56px);margin:0}
+section{background:#192733;padding:6%;border-radius:24px;margin:26px 0}
+progress,audio{width:100%;accent-color:#74ebc1}button{background:#74ebc1;color:#10232b;font:inherit;font-weight:bold;border:0;border-radius:12px;padding:12px 20px;margin-top:18px}
+p,small{color:#c4d2da}output{display:block;margin:14px 0;overflow-wrap:anywhere}input{accent-color:#74ebc1}
+</style>
+<h1>BRO ALIVE <span>Core</span></h1>
+<small>Локальный микрофон · WAV 16 кГц</small>
+<section><div id="state" role="status">Микрофон выключен</div>
+<progress max="100" value="0" aria-label="Громкость"></progress>
+<p><label><input type="checkbox"> Распознавать речь через whisper-cli</label></p>
+<button>Включить микрофон</button></section>
+<strong>Последняя фраза</strong><output>Включи микрофон, скажи фразу и сделай паузу.</output>
+<audio controls></audio><p>Запись остаётся на этом устройстве. После остановки можно прослушать последнюю фразу.</p>
+<script type="module" src="/app.js"></script></html>
