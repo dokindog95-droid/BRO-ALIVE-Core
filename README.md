@@ -1,20 +1,41 @@
 # BRO ALIVE Core
 
-Local voice capture for Russian-language desktop projects. This standalone preview
-extracts the PCM encoder and energy-based speech detector from BRO ALIVE 0.10.5.
-It adds a small Russian browser UI and an optional local whisper.cpp CLI adapter.
-It contains no assistant memory, personas, game integrations, model weights or API keys.
+**Local voice capture for the browser** · 16 kHz mono WAV · Optional Russian transcription
 
-## Быстрый запуск / Quick start
+Speak, pause, then play back or save the last phrase. A six-second level meter
+shows what the microphone picks up. Recording works without a cloud account,
+model download or package installation.
 
-Install Node.js 24 LTS. In the extracted directory run `node server.mjs`
-(or double-click `start.cmd` on Windows). Open http://127.0.0.1:8765/ in a modern
-desktop browser. No npm install is needed. Stop the server with Ctrl+C.
+[Download ZIP](https://github.com/dokindog95-droid/BRO-ALIVE-Core/archive/refs/heads/main.zip) · [Быстрый запуск](#start) · [Whisper](#whisper) · [Report an issue](https://github.com/dokindog95-droid/BRO-ALIVE-Core/issues)
 
-Нажмите «Включить микрофон», разрешите доступ, скажите фразу и подождите секунду.
-Нажмите «Остановить» и прослушайте результат. Остановка обрывает незавершённую
-фразу. Чтобы проверить запись, распознавание включать не нужно.
+![BRO ALIVE Core recording a simulated microphone signal in Chromium](preview.png)
 
+<a id="start"></a>
+## Быстрый запуск
+
+1. Установите [Node.js 24 LTS](https://nodejs.org/) и распакуйте ZIP.
+2. На Windows запустите `start.cmd`. На других системах выполните `node server.mjs` из папки проекта.
+3. Откройте [локальную страницу](http://127.0.0.1:8765/). Нажмите **Включить микрофон** и разрешите доступ.
+4. Скажите фразу и подождите секунду. Нажмите **Остановить**, затем **Скачать WAV**.
+
+Остановка прерывает незавершённую фразу. Сохраните нужную запись до следующей фразы.
+Чтобы завершить работу сервера, нажмите Ctrl+C в терминале.
+
+## Quick start
+
+With Node.js 24 LTS installed, extract the ZIP, run `node server.mjs` in the
+project directory and open http://127.0.0.1:8765/. Click **Включить микрофон**
+to start. Speak and wait one second before clicking **Остановить** to stop.
+Choose **Скачать WAV** to save the last clip. The UI is in Russian.
+
+| Module | Responsibility |
+| --- | --- |
+| [voice-activity.ts](voice-activity.ts) | Detects phrases using a volume threshold and a pause |
+| [microphone.ts](microphone.ts) | Converts samples to 16-bit mono WAV |
+| [app.js](app.js) | Displays input levels, plays clips and exports WAV |
+| [server.mjs](server.mjs) | Serves the local UI and optionally runs whisper.cpp |
+
+<a id="whisper"></a>
 ## Optional Russian transcription
 
 Use a trusted local whisper.cpp executable and a multilingual GGML model.
@@ -39,3 +60,12 @@ The RMS gate can trigger on noise. Defaults are 0.025 RMS, 320 ms of activity,
 Audio is mono 16 kHz PCM16. The Web Audio adapter uses legacy ScriptProcessorNode.
 Test with real hardware and your own model before relying on transcription.
 This is a recorder and transcription demo, without conversational replies.
+
+
+## Project scope
+
+This preview uses the PCM encoder and voice detector from BRO ALIVE 0.10.5.
+It does not include memory, personas, model weights or game integrations.
+The screenshot shows a simulated microphone input in Chromium.
+If reporting a bug, include the browser, OS, Node version and reproduction steps.
+Avoid posting personal recordings or credentials.
